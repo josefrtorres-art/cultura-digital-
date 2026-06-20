@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cultura Digital — O Guardião da Tela | EREM Professor Mário Sette</title>
+<meta name="description" content="Portal educacional sobre o Estatuto Digital da Criança e do Adolescente (Lei nº 15.211/2025). Biblioteca, vídeos, podcasts e produções dos alunos da EREM Professor Mário Sette.">
+<meta name="theme-color" content="#0a2351">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230a2351'/%3E%3Ctext x='50' y='66' font-size='50' text-anchor='middle' fill='%23ffce00' font-family='Arial' font-weight='bold'%3EM7%3C/text%3E%3C/svg%3E">
+
+<!-- ===================== ESTILOS ===================== -->
+<style>
+:root{
+  /* Paleta — Bandeira de Pernambuco */
+  --azul-profundo:#0a2351;
+  --azul-profundo-2:#123875;
+  --azul-claro:#1d56a3;
+  --amarelo:#ffce00;
+  --amarelo-suave:#ffe066;
+  --vermelho:#e0282e;
+  --vermelho-suave:#ff5b5f;
+  --branco:#ffffff;
+  --cinza-100:#f4f6fb;
+  --cinza-300:#cbd3e1;
+  --cinza-600:#5b6478;
+  --preto-bg:#060c1a;
+
+  /* Tema escuro (default, estilo streaming) */
+  --bg-base:#060c1a;
+  --bg-elevado:#0d1730;
+  --bg-card:#101d3d;
+  --texto-principal:#f4f6fb;
+  --texto-secundario:#aab4cc;
+  --borda:rgba(255,255,255,0.08);
+  --glass-bg:rgba(16,29,61,0.55);
+  --glass-borda:rgba(255,255,255,0.12);
+  --sombra-card: 0 10px 30px rgba(0,0,0,0.45);
+
+  --raio-sm:10px;
+  --raio-md:16px;
+  --raio-lg:24px;
+  --fonte-display:'Montserrat', 'Segoe UI', sans-serif;
+  --fonte-corpo:'Inter', 'Segoe UI', sans-serif;
+}
+
+[data-theme="light"]{
+  --bg-base:#f4f6fb;
+  --bg-elevado:#ffffff;
+  --bg-card:#ffffff;
+  --texto-principal:#0a1530;
+  --texto-secundario:#445069;
+  --borda:rgba(10,35,81,0.1);
+  --glass-bg:rgba(255,255,255,0.65);
+  --glass-borda:rgba(10,35,81,0.12);
+  --sombra-card: 0 10px 30px rgba(10,35,81,0.12);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:var(--fonte-corpo);
+  background:var(--bg-base);
+  color:var(--texto-principal);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  transition:background .4s ease, color .4s ease;
+}
+h1,h2,h3,h4,.display{
+  font-family:var(--fonte-display);
+  letter-spacing:.2px;
+}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+button{font-family:inherit;cursor:pointer;}
+::selection{background:var(--amarelo);color:var(--azul-profundo);}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-track{background:var(--bg-base);}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--azul-claro),var(--amarelo));border-radius:10px;}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+}
+
+.container{max-width:1280px;margin:0 auto;padding:0 24px;}
+.secao{padding:72px 0;}
+.secao-titulo{
+  font-size:clamp(1.8rem,4vw,2.6rem);
+  font-weight:800;
+  margin:0 0 8px;
+  background:linear-gradient(90deg,var(--amarelo),var(--vermelho-suave));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  display:inline-block;
+}
+.secao-sub{color:var(--texto-secundario);font-size:1.05rem;margin:0 0 40px;max-width:760px;line-height:1.6;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.78rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--amarelo);margin-bottom:14px;
+}
+.eyebrow::before{content:'';width:18px;height:3px;background:var(--vermelho);border-radius:2px;}
+
+/* ---------- Skip link / acessibilidade ---------- */
+.skip-link{
+  position:absolute;left:-999px;top:0;background:var(--amarelo);color:var(--azul-profundo);
+  padding:12px 18px;font-weight:700;z-index:9999;border-radius:0 0 8px 0;
+}
+.skip-link:focus{left:0;}
+:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px;border-radius:6px;}
+
+/* ---------- Loader ---------- */
+#loader{
+  position:fixed;inset:0;background:var(--azul-profundo);z-index:99999;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;
+  transition:opacity .6s ease, visibility .6s ease;
+}
+#loader.escondido{opacity:0;visibility:hidden;}
+.loader-escudo{width:90px;height:90px;animation:pulsar 1.4s ease-in-out infinite;}
+@keyframes pulsar{0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
+.loader-texto{color:var(--branco);font-family:var(--fonte-display);font-weight:700;letter-spacing:2px;font-size:.9rem;}
+
+/* ---------- Barra de progresso de leitura ---------- */
+#barra-progresso{
+  position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,var(--amarelo),var(--vermelho-suave));
+  z-index:10001;width:0%;transition:width .1s linear;
+}
+
+/* ---------- Header / Nav ---------- */
+header.topo{
+  position:fixed;top:4px;left:0;right:0;z-index:1000;
+  background:var(--glass-bg);
+  backdrop-filter:blur(16px) saturate(140%);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  border-bottom:1px solid var(--glass-borda);
+  transition:background .4s ease, padding .3s ease, box-shadow .3s ease;
+}
+header.topo.scrolled{box-shadow:0 8px 24px rgba(0,0,0,0.25);}
+.nav-wrap{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 24px;max-width:1280px;margin:0 auto;gap:16px;
+}
+.marca{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.logo-m7{
+  width:46px;height:46px;border-radius:12px;
+  background:linear-gradient(135deg,var(--azul-claro),var(--azul-profundo));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fonte-display);font-weight:800;color:var(--amarelo);font-size:1.1rem;
+  border:2px solid var(--amarelo);box-shadow:0 0 16px rgba(255,206,0,0.35);
+  flex-shrink:0;
+}
+.marca-texto{display:flex;flex-direction:column;line-height:1.1;}
+.marca-texto strong{font-family:var(--fonte-display);font-size:.85rem;font-weight:800;}
+.marca-texto span{font-size:.65rem;color:var(--texto-secundario);}
+
+nav.menu-principal{display:flex;gap:4px;flex-wrap:wrap;}
+nav.menu-principal a{
+  padding:8px 14px;border-radius:30px;font-size:.85rem;font-weight:600;
+  color:var(--texto-secundario);transition:all .25s ease;white-space:nowrap;
+}
+nav.menu-principal a:hover, nav.menu-principal a.ativo{
+  background:rgba(255,206,0,0.12);color:var(--amarelo);
+}
+
+.acoes-topo{display:flex;align-items:center;gap:10px;}
+.botao-icone{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--glass-borda);
+  background:transparent;color:var(--texto-principal);display:flex;align-items:center;justify-content:center;
+  font-size:1rem;transition:all .25s ease;
+}
+.botao-icone:hover{background:var(--amarelo);color:var(--azul-profundo);transform:translateY(-2px);}
+
+.menu-hamb{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:8px;}
+.menu-hamb span{width:24px;height:2.5px;background:var(--texto-principal);border-radius:2px;transition:.3s;}
+
+/* Busca */
+.caixa-busca{
+  position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(6,12,26,0.92);
+  z-index:1100;display:flex;align-items:flex-start;justify-content:center;padding-top:14vh;
+  opacity:0;visibility:hidden;transition:opacity .3s ease, visibility .3s ease;
+}
+.caixa-busca.aberta{opacity:1;visibility:visible;}
+.caixa-busca-interna{width:90%;max-width:680px;}
+.caixa-busca input{
+  width:100%;padding:18px 24px;font-size:1.3rem;border-radius:16px;border:2px solid var(--amarelo);
+  background:var(--bg-elevado);color:var(--texto-principal);outline:none;
+}
+.resultados-busca{margin-top:18px;display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow-y:auto;}
+.resultado-busca-item{
+  background:var(--bg-card);padding:14px 18px;border-radius:12px;display:flex;justify-content:space-between;
+  align-items:center;border:1px solid var(--borda);transition:.2s;
+}
+.resultado-busca-item:hover{border-color:var(--amarelo);transform:translateX(4px);}
+.fechar-busca{position:absolute;top:24px;right:28px;font-size:2rem;color:var(--branco);background:none;border:none;}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;min-height:92vh;display:flex;align-items:center;
+  padding-top:90px;overflow:hidden;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255,206,0,0.18), transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(224,40,46,0.22), transparent 45%),
+    linear-gradient(160deg, var(--azul-profundo) 0%, #061640 55%, #03081a 100%);
+}
+.hero-rede{position:absolute;inset:0;opacity:.5;pointer-events:none;}
+.hero-conteudo{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;width:100%;}
+.hero-texto .selo-escola{
+  display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.15);padding:8px 16px;border-radius:30px;font-size:.8rem;
+  color:var(--branco);margin-bottom:24px;backdrop-filter:blur(6px);
+}
+.hero-texto .selo-escola b{color:var(--amarelo);}
+.hero-titulo{
+  font-size:clamp(2.6rem,6vw,4.6rem);font-weight:900;line-height:1.02;color:var(--branco);
+  margin:0 0 6px;letter-spacing:-1px;
+}
+.hero-titulo .destaque{
+  background:linear-gradient(90deg,var(--amarelo) 0%,var(--vermelho-suave) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-subtitulo{
+  font-size:clamp(1.1rem,2.4vw,1.5rem);color:var(--amarelo);font-weight:700;margin:0 0 22px;
+  font-style:italic;
+}
+.hero-desc{color:#c7d1e8;font-size:1.05rem;line-height:1.7;max-width:560px;margin:0 0 32px;}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:50px;
+  font-weight:700;font-size:.95rem;border:none;transition:all .3s cubic-bezier(.2,.8,.2,1);
+}
+.btn-primario{background:linear-gradient(90deg,var(--amarelo),var(--amarelo-suave));color:var(--azul-profundo);box-shadow:0 8px 24px rgba(255,206,0,0.35);}
+.btn-primario:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 12px 30px rgba(255,206,0,0.5);}
+.btn-secundario{background:rgba(255,255,255,0.08);color:var(--branco);border:1px solid rgba(255,255,255,0.25);backdrop-filter:blur(6px);}
+.btn-secundario:hover{background:rgba(255,255,255,0.18);transform:translateY(-3px);}
+
+.hero-visual{position:relative;display:flex;justify-content:center;align-items:center;}
+.escudo-hero{width:100%;max-width:420px;filter:drop-shadow(0 20px 50px rgba(0,0,0,0.5));animation:flutuar 5s ease-in-out infinite;}
+@keyframes flutuar{0%,100%{transform:translateY(0px);}50%{transform:translateY(-16px);}}
+.orbita{position:absolute;border:1px solid rgba(255,206,0,0.25);border-radius:50%;animation:girar linear infinite;}
+.orbita-1{width:480px;height:480px;animation-duration:30s;}
+.orbita-2{width:580px;height:580px;animation-duration:45s;animation-direction:reverse;}
+@keyframes girar{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.icone-orbita{position:absolute;width:36px;height:36px;background:var(--bg-card);border:1px solid var(--amarelo);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 4px 12px rgba(0,0,0,0.4);}
+
+.scroll-indicador{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;
+  align-items:center;gap:6px;color:var(--texto-secundario);font-size:.75rem;z-index:2;
+}
+.scroll-mouse{width:24px;height:38px;border:2px solid var(--amarelo);border-radius:14px;position:relative;}
+.scroll-mouse::after{content:'';position:absolute;top:6px;left:50%;width:4px;height:8px;background:var(--amarelo);border-radius:2px;transform:translateX(-50%);animation:rolar 1.6s infinite;}
+@keyframes rolar{0%{opacity:1;top:6px;}100%{opacity:0;top:18px;}}
+
+@media (max-width:900px){
+  .hero-conteudo{grid-template-columns:1fr;text-align:center;}
+  .hero-texto{order:1;}
+  .hero-visual{order:0;margin-bottom:12px;}
+  .hero-desc{margin-left:auto;margin-right:auto;}
+  .hero-cta{justify-content:center;}
+  .orbita-1,.orbita-2{display:none;}
+  .escudo-hero{max-width:260px;}
+}
+
+/* ---------- APRESENTAÇÃO ECA DIGITAL ---------- */
+.eca-secao{background:var(--bg-elevado);position:relative;}
+.eca-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:56px;align-items:center;}
+.eca-card-lei{
+  background:linear-gradient(160deg,var(--azul-profundo),var(--azul-profundo-2));
+  border-radius:var(--raio-lg);padding:40px;color:var(--branco);position:relative;overflow:hidden;
+  border:1px solid rgba(255,206,0,0.25);box-shadow:var(--sombra-card);
+}
+.eca-card-lei::before{
+  content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,206,0,0.25),transparent 70%);
+}
+.eca-card-lei .numero-lei{font-family:var(--fonte-display);font-size:3.2rem;font-weight:900;color:var(--amarelo);line-height:1;margin-bottom:6px;}
+.eca-card-lei .nome-lei{font-size:1.3rem;font-weight:700;margin-bottom:18px;}
+.eca-card-lei .data-lei{display:inline-block;background:rgba(255,255,255,0.12);padding:6px 14px;border-radius:20px;font-size:.82rem;margin-bottom:20px;}
+.eca-card-lei p{color:#d6deef;line-height:1.7;font-size:.95rem;}
+.pilares-eca{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px;}
+.pilar{background:rgba(255,255,255,0.06);border-radius:12px;padding:14px;text-align:center;border:1px solid rgba(255,255,255,0.1);}
+.pilar .icone-pilar{font-size:1.6rem;}
+.pilar .texto-pilar{font-size:.75rem;color:var(--amarelo-suave);font-weight:600;margin-top:4px;}
+
+.eca-texto h3{font-size:1.6rem;font-weight:800;margin:28px 0 10px;color:var(--texto-principal);}
+.eca-texto h3:first-child{margin-top:0;}
+.eca-texto p{color:var(--texto-secundario);line-height:1.8;font-size:1.02rem;}
+.eca-publicos{display:flex;gap:16px;margin-top:32px;flex-wrap:wrap;}
+.publico-chip{
+  display:flex;align-items:center;gap:10px;background:var(--bg-card);padding:12px 18px;border-radius:14px;
+  border:1px solid var(--borda);font-weight:600;font-size:.9rem;
+}
+@media (max-width:900px){.eca-grid{grid-template-columns:1fr;} .pilares-eca{grid-template-columns:1fr 1fr;}}
+
+/* ---------- CARDS GENÉRICOS (livros, vídeos, podcasts, gibis) ---------- */
+.grade-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:28px;}
+.cartao{
+  background:var(--bg-card);border-radius:var(--raio-md);overflow:hidden;border:1px solid var(--borda);
+  box-shadow:var(--sombra-card);transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
+  display:flex;flex-direction:column;position:relative;
+}
+.cartao:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(0,0,0,0.5);}
+.cartao-capa{position:relative;aspect-ratio:3/4;overflow:hidden;}
+.cartao-capa svg{width:100%;height:100%;display:block;}
+.cartao-capa .selo-tipo{
+  position:absolute;top:12px;left:12px;background:rgba(0,0,0,0.55);color:var(--amarelo);
+  font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:20px;backdrop-filter:blur(4px);
+  border:1px solid rgba(255,206,0,0.4);z-index:2;
+}
+.cartao-capa .fav-btn{
+  position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,0.5);
+  border:1px solid rgba(255,255,255,0.3);color:var(--branco);font-size:1rem;display:flex;align-items:center;
+  justify-content:center;z-index:2;transition:.2s;
+}
+.cartao-capa .fav-btn.favoritado{background:var(--vermelho);border-color:var(--vermelho);}
+.cartao-corpo{padding:18px;flex:1;display:flex;flex-direction:column;}
+.cartao-titulo{font-weight:800;font-size:1.05rem;margin:0 0 8px;line-height:1.3;}
+.cartao-desc{color:var(--texto-secundario);font-size:.85rem;line-height:1.55;flex:1;margin-bottom:16px;}
+.cartao-acoes{display:flex;gap:8px;flex-wrap:wrap;}
+.btn-mini{
+  flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;
+  border-radius:10px;font-size:.78rem;font-weight:700;border:1px solid var(--borda);background:transparent;
+  color:var(--texto-principal);transition:.25s;white-space:nowrap;
+}
+.btn-mini.principal{background:linear-gradient(90deg,var(--vermelho),var(--vermelho-suave));color:var(--branco);border:none;}
+.btn-mini:hover{transform:translateY(-2px);border-color:var(--amarelo);}
+.btn-mini.principal:hover{box-shadow:0 6px 16px rgba(224,40,46,0.4);}
+
+/* Player de vídeo / áudio embutido */
+.player-modal{
+  position:fixed;inset:0;background:rgba(3,6,16,0.92);z-index:2000;display:flex;align-items:center;
+  justify-content:center;opacity:0;visibility:hidden;transition:.3s;padding:20px;
+}
+.player-modal.aberto{opacity:1;visibility:visible;}
+.player-caixa{width:100%;max-width:920px;background:var(--bg-elevado);border-radius:var(--raio-lg);overflow:hidden;border:1px solid var(--borda);box-shadow:0 30px 80px rgba(0,0,0,0.6);}
+.player-cabecalho{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--borda);}
+.player-cabecalho h4{margin:0;font-size:1.05rem;}
+.player-fechar{background:none;border:none;font-size:1.6rem;color:var(--texto-secundario);}
+.player-corpo{aspect-ratio:16/9;background:#000;}
+.player-corpo iframe{width:100%;height:100%;border:none;}
+.player-rodape{padding:16px 22px;display:flex;gap:10px;flex-wrap:wrap;}
+
+/* PDF viewer modal */
+.pdf-corpo{height:75vh;background:#1a1a1a;}
+.pdf-corpo iframe{width:100%;height:100%;border:none;}
+
+/* Filtros */
+.barra-filtros{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px;align-items:center;}
+.filtro-select{
+  padding:10px 16px;border-radius:12px;border:1px solid var(--borda);background:var(--bg-card);
+  color:var(--texto-principal);font-size:.85rem;font-weight:600;
+}
+.chip-filtro{
+  padding:9px 16px;border-radius:30px;border:1px solid var(--borda);background:var(--bg-card);
+  font-size:.82rem;font-weight:600;color:var(--texto-secundario);transition:.2s;
+}
+.chip-filtro.ativo{background:var(--amarelo);color:var(--azul-profundo);border-color:var(--amarelo);}
+
+/* Botão voltar ao topo */
+#voltar-topo{
+  position:fixed;bottom:28px;right:28px;width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,var(--amarelo),var(--vermelho-suave));border:none;color:var(--azul-profundo);
+  font-size:1.3rem;box-shadow:0 8px 24px rgba(0,0,0,0.35);z-index:900;opacity:0;visibility:hidden;
+  transition:all .3s ease;
+}
+#voltar-topo.visivel{opacity:1;visibility:visible;}
+#voltar-topo:hover{transform:translateY(-4px) scale(1.05);}
+
+/* AOS-like reveal */
+.revelar{opacity:0;transform:translateY(30px);transition:opacity .7s ease, transform .7s ease;}
+.revelar.visivel{opacity:1;transform:translateY(0);}
+
+/* Toast notificação */
+.toast{
+  position:fixed;bottom:28px;left:28px;background:var(--bg-card);color:var(--texto-principal);
+  padding:14px 22px;border-radius:14px;border:1px solid var(--amarelo);box-shadow:var(--sombra-card);
+  z-index:5000;transform:translateY(120%);transition:transform .4s cubic-bezier(.2,.8,.2,1);
+  font-size:.88rem;font-weight:600;display:flex;align-items:center;gap:10px;max-width:320px;
+}
+.toast.mostrar{transform:translateY(0);}
+
+/* ---------- Páginas internas / banners ---------- */
+.pagina-interna{display:none;}
+.pagina-interna.ativa{display:block;animation:fadeInPage .5s ease;}
+@keyframes fadeInPage{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+.banner-pagina{
+  padding:140px 0 60px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--azul-profundo),var(--azul-profundo-2) 60%,var(--vermelho) 140%);
+}
+.banner-pagina::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 80% 20%,rgba(255,206,0,0.25),transparent 50%);
+}
+.banner-conteudo{position:relative;z-index:2;display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.banner-logo{
+  width:64px;height:64px;border-radius:16px;background:rgba(255,255,255,0.12);border:2px solid var(--amarelo);
+  display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--amarelo);font-size:1.3rem;
+  backdrop-filter:blur(6px);flex-shrink:0;
+}
+.banner-textos h2{color:var(--branco);font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 6px;font-weight:800;}
+.banner-textos p{color:var(--amarelo-suave);margin:0;font-size:.95rem;font-weight:600;}
+.banner-voltar{
+  margin-top:18px;display:inline-flex;align-items:center;gap:6px;color:var(--branco);font-size:.85rem;
+  background:rgba(255,255,255,0.1);padding:8px 16px;border-radius:30px;border:1px solid rgba(255,255,255,0.2);
+}
+.banner-voltar:hover{background:rgba(255,255,255,0.2);}
+
+/* ---------- Turmas - grid de seleção ---------- */
+.grade-turmas{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;}
+.cartao-turma{
+  background:var(--bg-card);border-radius:var(--raio-md);padding:28px 22px;text-align:center;
+  border:1px solid var(--borda);transition:.3s;cursor:pointer;position:relative;overflow:hidden;
+}
+.cartao-turma::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--amarelo),var(--vermelho));
+}
+.cartao-turma:hover{transform:translateY(-6px);border-color:var(--amarelo);box-shadow:var(--sombra-card);}
+.cartao-turma .ano-badge{
+  width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--azul-claro),var(--azul-profundo));
+  color:var(--amarelo);font-weight:800;font-size:1.2rem;display:flex;align-items:center;justify-content:center;
+  margin:0 auto 14px;border:2px solid var(--amarelo);
+}
+.cartao-turma h4{margin:0 0 6px;font-size:1.1rem;font-weight:800;}
+.cartao-turma .turma-meta{color:var(--texto-secundario);font-size:.78rem;}
+.cartao-turma .turma-medalhas{margin-top:10px;font-size:1.1rem;}
+
+/* ---------- Quiz ---------- */
+.quiz-painel{
+  max-width:760px;margin:0 auto;background:var(--bg-card);border-radius:var(--raio-lg);padding:40px;
+  border:1px solid var(--borda);box-shadow:var(--sombra-card);
+}
+.quiz-progresso-topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;font-size:.85rem;color:var(--texto-secundario);font-weight:600;}
+.quiz-barra-fundo{height:8px;background:var(--borda);border-radius:10px;overflow:hidden;margin-bottom:32px;}
+.quiz-barra-preenchida{height:100%;background:linear-gradient(90deg,var(--amarelo),var(--vermelho-suave));border-radius:10px;transition:width .4s ease;width:0%;}
+.quiz-pergunta{font-size:1.25rem;font-weight:700;margin-bottom:24px;line-height:1.5;}
+.quiz-opcoes{display:flex;flex-direction:column;gap:12px;}
+.quiz-opcao{
+  padding:16px 20px;border-radius:14px;border:2px solid var(--borda);background:var(--bg-elevado);
+  text-align:left;font-size:.95rem;font-weight:600;transition:.25s;display:flex;align-items:center;gap:12px;
+}
+.quiz-opcao:hover{border-color:var(--amarelo);transform:translateX(4px);}
+.quiz-opcao.correta{border-color:#2ecc71;background:rgba(46,204,113,0.12);}
+.quiz-opcao.incorreta{border-color:var(--vermelho);background:rgba(224,40,46,0.12);}
+.quiz-opcao .letra{
+  width:30px;height:30px;border-radius:50%;background:var(--borda);display:flex;align-items:center;
+  justify-content:center;font-size:.8rem;flex-shrink:0;
+}
+.quiz-rodape-acoes{display:flex;justify-content:flex-end;margin-top:28px;}
+.quiz-resultado{text-align:center;}
+.quiz-resultado .pontuacao-final{font-size:4rem;font-weight:900;color:var(--amarelo);margin:10px 0;}
+.medalha-conquistada{font-size:4.5rem;margin:18px 0;}
+.certificado{
+  margin-top:30px;padding:36px;border:3px solid var(--amarelo);border-radius:var(--raio-lg);
+  background:linear-gradient(160deg,var(--azul-profundo),var(--azul-profundo-2));color:var(--branco);text-align:center;
+}
+.certificado h3{color:var(--amarelo);font-size:1.6rem;margin-bottom:4px;}
+.certificado .nome-aluno-cert{font-size:1.8rem;font-weight:800;margin:18px 0;border-bottom:2px solid var(--amarelo);display:inline-block;padding-bottom:6px;}
+.certificado input{
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.3);color:var(--branco);
+  padding:12px 18px;border-radius:10px;font-size:1rem;width:100%;max-width:340px;text-align:center;margin-bottom:14px;
+}
+
+/* ---------- Gamificação / Medalhas ---------- */
+.grade-medalhas{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.cartao-medalha{
+  background:var(--bg-card);border-radius:var(--raio-lg);padding:34px 22px;text-align:center;border:1px solid var(--borda);
+  transition:.3s;
+}
+.cartao-medalha:hover{transform:translateY(-6px) scale(1.02);box-shadow:var(--sombra-card);}
+.cartao-medalha .emoji-medalha{font-size:3.4rem;display:block;margin-bottom:14px;filter:drop-shadow(0 6px 10px rgba(0,0,0,0.3));}
+.cartao-medalha h4{font-size:1.05rem;font-weight:800;margin:0 0 8px;}
+.cartao-medalha p{color:var(--texto-secundario);font-size:.82rem;line-height:1.5;margin:0;}
+@media (max-width:760px){.grade-medalhas{grid-template-columns:1fr;}}
+
+/* ---------- Ranking ---------- */
+.tabela-ranking{width:100%;border-collapse:collapse;background:var(--bg-card);border-radius:var(--raio-md);overflow:hidden;box-shadow:var(--sombra-card);}
+.tabela-ranking th{background:var(--azul-profundo);color:var(--branco);padding:16px;text-align:left;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;}
+.tabela-ranking td{padding:16px;border-bottom:1px solid var(--borda);font-size:.92rem;}
+.tabela-ranking tr:last-child td{border-bottom:none;}
+.tabela-ranking tr:hover td{background:rgba(255,206,0,0.06);}
+.posicao-rank{font-weight:800;font-size:1.1rem;}
+.posicao-rank.top1{color:#ffd700;}
+.posicao-rank.top2{color:#c0c0c0;}
+.posicao-rank.top3{color:#cd7f32;}
+.tabela-ranking{overflow-x:auto;display:block;}
+@media (min-width:700px){.tabela-ranking{display:table;}}
+
+/* ---------- Rodapé ---------- */
+footer{background:var(--azul-profundo);color:#cfd8ee;padding:60px 0 30px;margin-top:40px;position:relative;}
+.rodape-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:36px;}
+.rodape-marca{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.rodape-bloco h5{color:var(--amarelo);font-size:.95rem;margin:0 0 16px;text-transform:uppercase;letter-spacing:1px;}
+.rodape-bloco p{font-size:.88rem;line-height:1.7;color:#aab4cc;margin:0 0 10px;}
+.rodape-bloco ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;}
+.rodape-bloco a{font-size:.88rem;color:#aab4cc;transition:.2s;}
+.rodape-bloco a:hover{color:var(--amarelo);}
+.faixa-bandeira{height:6px;background:linear-gradient(90deg,var(--azul-claro),var(--amarelo) 33%,var(--vermelho) 66%,var(--branco));}
+.rodape-base{border-top:1px solid rgba(255,255,255,0.1);padding-top:24px;text-align:center;font-size:.8rem;color:#8694b8;}
+@media (max-width:800px){.rodape-grid{grid-template-columns:1fr;gap:28px;}}
+
+/* ---------- Responsivo geral / mobile menu ---------- */
+@media (max-width:980px){
+  nav.menu-principal{
+    position:fixed;top:70px;left:0;right:0;background:var(--bg-elevado);flex-direction:column;
+    padding:14px;gap:6px;border-bottom:1px solid var(--borda);
+    max-height:80vh;overflow-y:auto;
+    opacity:0;visibility:hidden;transform:translateY(-16px);
+    transition:opacity .3s ease, visibility .3s ease, transform .3s ease;
+  }
+  nav.menu-principal.aberto{opacity:1;visibility:visible;transform:translateY(0);}
+  nav.menu-principal a{width:100%;padding:14px;border-radius:10px;}
+  .menu-hamb{display:flex;}
+  .secao{padding:52px 0;}
+  .grade-medalhas{grid-template-columns:1fr;}
+}
+@media (max-width:540px){
+  .quiz-painel{padding:24px 18px;}
+  .nav-wrap{padding:10px 16px;}
+  .marca-texto strong{font-size:.72rem;}
+  .container{padding:0 16px;}
+}
+
+</style>
+</head>
+<body>
+<a href="#conteudo-principal" class="skip-link">Saltar para o conteúdo principal</a>
+
+<div id="loader" aria-hidden="true">
+  <svg class="loader-escudo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 5 L90 20 V50 C90 75 72 90 50 95 C28 90 10 75 10 50 V20 Z" fill="#123875" stroke="#ffce00" stroke-width="3"/>
+    <path d="M38 50 L46 60 L65 38" stroke="#ffce00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </svg>
+  <div class="loader-texto">CARREGANDO CULTURA DIGITAL...</div>
+</div>
+
+<div id="barra-progresso"></div>
+
+<!-- ===================== HEADER ===================== -->
+<header class="topo" id="header-topo">
+  <div class="nav-wrap">
+    <a href="#" class="marca" data-pagina="inicio" onclick="irParaPagina('inicio')">
+      <div class="logo-m7" aria-hidden="true">M7</div>
+      <div class="marca-texto">
+        <strong>CULTURA DIGITAL</strong>
+        <span>EREM Professor Mário Sette</span>
+      </div>
+    </a>
+
+    <nav class="menu-principal" id="menu-principal" aria-label="Navegação principal">
+      <a href="#" class="ativo" data-pagina="inicio" onclick="irParaPagina('inicio')">🏠 Início</a>
+      <a href="#" data-pagina="biblioteca" onclick="irParaPagina('biblioteca')">📚 Biblioteca Digital</a>
+      <a href="#" data-pagina="videos" onclick="irParaPagina('videos')">🎥 Vídeos Educativos</a>
+      <a href="#" data-pagina="podcasts" onclick="irParaPagina('podcasts')">🎙 Podcasts</a>
+      <a href="#" data-pagina="turmas" onclick="irParaPagina('turmas')">🏫 Turmas</a>
+      <a href="#" data-pagina="interativa" onclick="irParaPagina('interativa')">🎮 Área Interativa</a>
+      <a href="#" data-pagina="destaques" onclick="irParaPagina('destaques')">🏆 Destaques</a>
+    </nav>
+
+    <div class="acoes-topo">
+      <button class="botao-icone" id="botao-busca" title="Buscar" aria-label="Abrir busca">🔍</button>
+      <button class="botao-icone" id="botao-tema" title="Alternar tema claro/escuro" aria-label="Alternar tema">🌙</button>
+      <button class="menu-hamb" id="botao-hamb" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Caixa de busca inteligente -->
+<div class="caixa-busca" id="caixa-busca" role="dialog" aria-modal="true" aria-label="Busca no portal">
+  <button class="fechar-busca" id="fechar-busca" aria-label="Fechar busca">×</button>
+  <div class="caixa-busca-interna">
+    <input type="text" id="campo-busca" placeholder="Buscar livros, vídeos, podcasts, turmas..." autocomplete="off">
+    <div class="resultados-busca" id="resultados-busca"></div>
+  </div>
+</div>
+
+<!-- ===================== CONTEÚDO PRINCIPAL ===================== -->
+<main id="conteudo-principal">
+
+<!-- ========== PÁGINA: INÍCIO ========== -->
+<div class="pagina-interna ativa" id="pagina-inicio">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="orbita orbita-1"></div>
+    <div class="orbita orbita-2"></div>
+    <div class="container hero-conteudo">
+      <div class="hero-texto">
+        <div class="selo-escola">🛡️ <b>EREM Professor Mário Sette</b> · Projeto Cultura Digital</div>
+        <h1 class="hero-titulo">CULTURA <span class="destaque">DIGITAL</span></h1>
+        <p class="hero-subtitulo">"O Guardião da Tela"</p>
+        <p class="hero-desc">Um portal feito por alunos, para alunos: tudo o que você precisa saber sobre o Estatuto Digital da Criança e do Adolescente, em livros, vídeos, podcasts e gibis produzidos pelas turmas de 1º e 2º ano.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primario" onclick="irParaPagina('biblioteca')">📚 Explorar Biblioteca</button>
+          <button class="btn btn-secundario" onclick="irParaPagina('interativa')">🎮 Fazer o Quiz</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg class="escudo-hero" viewBox="0 0 300 340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Escudo digital protegendo uma rede de jovens conectados">
+          <defs>
+            <linearGradient id="gradEscudo" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1d56a3"/>
+              <stop offset="100%" stop-color="#0a2351"/>
+            </linearGradient>
+            <linearGradient id="gradBorda" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffe066"/>
+              <stop offset="100%" stop-color="#ffce00"/>
+            </linearGradient>
+          </defs>
+          <path d="M150 10 L270 55 V160 C270 250 215 305 150 330 C85 305 30 250 30 160 V55 Z" fill="url(#gradEscudo)" stroke="url(#gradBorda)" stroke-width="6"/>
+          <circle cx="150" cy="150" r="78" fill="none" stroke="#ffce00" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.6"/>
+          <!-- rede conectada -->
+          <g stroke="#ffce00" stroke-width="1.6" opacity="0.85">
+            <line x1="150" y1="100" x2="110" y2="150"/>
+            <line x1="150" y1="100" x2="190" y2="150"/>
+            <line x1="110" y1="150" x2="150" y2="195"/>
+            <line x1="190" y1="150" x2="150" y2="195"/>
+            <line x1="110" y1="150" x2="190" y2="150"/>
+          </g>
+          <g fill="#ffce00">
+            <circle cx="150" cy="100" r="9"/>
+            <circle cx="110" cy="150" r="7"/>
+            <circle cx="190" cy="150" r="7"/>
+            <circle cx="150" cy="195" r="9"/>
+          </g>
+          <!-- check de proteção -->
+          <path d="M115 165 L140 192 L195 130" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.92"/>
+        </svg>
+      </div>
+    </div>
+    <div class="scroll-indicador"><div class="scroll-mouse"></div><span>role para descobrir</span></div>
+  </section>
+
+  <!-- APRESENTAÇÃO ECA DIGITAL -->
+  <section class="secao eca-secao" id="sobre">
+    <div class="container">
+      <div class="eyebrow">Conheça a lei</div>
+      <h2 class="secao-titulo revelar">O que é o ECA Digital?</h2>
+      <p class="secao-sub revelar">Entenda, de um jeito simples, a lei que está mudando a forma como crianças e adolescentes vivem a internet — pensada para proteger sem afastar a infância e a juventude da tecnologia.</p>
+
+      <div class="eca-grid">
+        <div class="eca-card-lei revelar">
+          <div class="numero-lei">15.211</div>
+          <div class="nome-lei">Estatuto Digital da Criança e do Adolescente</div>
+          <span class="data-lei">📅 Lei sancionada em 17 de setembro de 2025</span>
+          <p>Uma atualização do ECA para a era digital: estabelece regras de segurança, privacidade e uso responsável de telas, redes sociais e plataformas digitais por crianças e adolescentes em todo o Brasil.</p>
+          <div class="pilares-eca">
+            <div class="pilar"><div class="icone-pilar">🔒</div><div class="texto-pilar">Privacidade</div></div>
+            <div class="pilar"><div class="icone-pilar">⏱️</div><div class="texto-pilar">Tempo de tela</div></div>
+            <div class="pilar"><div class="icone-pilar">🚫</div><div class="texto-pilar">Conteúdo nocivo</div></div>
+            <div class="pilar"><div class="icone-pilar">👨‍👩‍👧</div><div class="texto-pilar">Responsabilidade familiar</div></div>
+          </div>
+        </div>
+
+        <div class="eca-texto">
+          <h3 class="revelar">Por que essa lei existe?</h3>
+          <p class="revelar">Crianças e adolescentes de hoje nascem em um mundo onde estar online começa cada vez mais cedo. Sem orientação, esse ambiente também pode expor a riscos como exposição a conteúdos impróprios, excesso de tempo de tela, vício digital e violação de privacidade. O Estatuto Digital nasceu para colocar limites claros e responsabilidades definidas — para plataformas, famílias e escolas — sem tirar dos jovens o direito de aprender e se divertir com a tecnologia.</p>
+
+          <h3 class="revelar">Como ela protege quem mais importa</h3>
+          <p class="revelar">A lei exige que aplicativos e redes sociais adotem configurações de segurança por padrão para perfis de menores, restrinjam publicidade direcionada a crianças, e criem mecanismos de denúncia e remoção rápida de conteúdo prejudicial. Também reforça o papel da escola e da família na educação para um uso consciente da internet — e é exatamente esse o papel deste projeto.</p>
+
+          <h3 class="revelar">Por que o uso consciente importa</h3>
+          <p class="revelar">Mais do que proibir, o Estatuto Digital ensina a navegar com autonomia e segurança. Saber identificar um golpe, entender o que é privacidade, reconhecer um conteúdo nocivo e saber pedir ajuda são habilidades tão importantes hoje quanto aprender a atravessar a rua com segurança.</p>
+
+          <div class="eca-publicos revelar">
+            <div class="publico-chip">🎓 Para alunos</div>
+            <div class="publico-chip">👪 Para famílias</div>
+            <div class="publico-chip">🍎 Para professores</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<!-- FIM PÁGINA INÍCIO -->
+
+<!-- ========== PÁGINA: BIBLIOTECA DIGITAL ========== -->
+<div class="pagina-interna" id="pagina-biblioteca">
+  <section class="banner-pagina">
+    <div class="container">
+      <div class="banner-conteudo">
+        <div class="banner-logo">M7</div>
+        <div class="banner-textos">
+          <h2>Guia definitivo para entender o Estatuto Digital da Criança e do Adolescente</h2>
+          <p>📚 Biblioteca Digital · Livros completos para ler online ou baixar</p>
+        </div>
+      </div>
+      <a href="#" class="banner-voltar" onclick="irParaPagina('inicio')">← Voltar ao início</a>
+    </div>
+  </section>
+  <section class="secao">
+    <div class="container">
+      <div class="barra-filtros">
+        <input type="text" class="filtro-select" placeholder="🔍 Filtrar por título..." oninput="filtrarCards(this,'grade-biblioteca')" style="flex:1;min-width:200px;">
+        <button class="chip-filtro ativo" data-favfiltro="biblioteca">⭐ Ver favoritos</button>
+      </div>
+      <div class="grade-cards" id="grade-biblioteca"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== PÁGINA: VÍDEOS EDUCATIVOS ========== -->
+<div class="pagina-interna" id="pagina-videos">
+  <section class="banner-pagina">
+    <div class="container">
+      <div class="banner-conteudo">
+        <div class="banner-logo">M7</div>
+        <div class="banner-textos">
+          <h2>ECA Digital Descomplicado — Guia definitivo em vídeos</h2>
+          <p>🎥 Vídeos Educativos · Assista, compartilhe e aprenda</p>
+        </div>
+      </div>
+      <a href="#" class="banner-voltar" onclick="irParaPagina('inicio')">← Voltar ao início</a>
+    </div>
+  </section>
+  <section class="secao">
+    <div class="container">
+      <div class="barra-filtros">
+        <input type="text" class="filtro-select" placeholder="🔍 Filtrar por título..." oninput="filtrarCards(this,'grade-videos')" style="flex:1;min-width:200px;">
+        <button class="chip-filtro ativo" data-favfiltro="videos">⭐ Ver favoritos</button>
+      </div>
+      <div class="grade-cards" id="grade-videos"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== PÁGINA: PODCASTS ========== -->
+<div class="pagina-interna" id="pagina-podcasts">
+  <section class="banner-pagina">
+    <div class="container">
+      <div class="banner-conteudo">
+        <div class="banner-logo">M7</div>
+        <div class="banner-textos">
+          <h2>Série completa de podcasts explicativos</h2>
+          <p>🎙 Podcasts · Estatuto Digital da Criança e do Adolescente</p>
+        </div>
+      </div>
+      <a href="#" class="banner-voltar" onclick="irParaPagina('inicio')">← Voltar ao início</a>
+    </div>
+  </section>
+  <section class="secao">
+    <div class="container">
+      <div class="grade-cards" id="grade-podcasts"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== PÁGINA: TURMAS (lista) ========== -->
+<div class="pagina-interna" id="pagina-turmas">
+  <section class="banner-pagina">
+    <div class="container">
+      <div class="banner-conteudo">
+        <div class="banner-logo">M7</div>
+        <div class="banner-textos">
+          <h2>Turmas participantes</h2>
+          <p>🏫 Conheça as turmas e suas produções de gibis sobre cidadania digital</p>
+        </div>
+      </div>
+      <a href="#" class="banner-voltar" onclick="irParaPagina('inicio')">← Voltar ao início</a>
+    </div>
+  </section>
+  <section class="secao">
+    <div class="container">
+      <div class="grade-turmas" id="grade-turmas"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== PÁGINA: DETALHE DE TURMA ========== -->
+<div class="pagina-interna" id="pagina-turma-detalhe">
+  <section class="banner-pagina">
+    <div class="container">
+      <div class="banner-conteudo">
+        <div class="banner-logo">M7</div>
+        <div class="banner-textos">
+          <h2 id="titulo-turma-detalhe">Turma</h2>
+          <p>📖 Galeria de gibis produzidos pela turma</p>
+        </div>
+      </div>
+      <a href="#" class="banner-voltar" onclick="irParaPagina('turmas')">← Voltar para turmas</a>
+    </div>
+  </section>
+  <section class="secao">
+    <div class="container">
+      <div class="grade-cards" id="grade-turma-detalhe"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== PÁGINA: ÁREA INTERATIVA ========== -->
+<div class="pagina-interna" id="pagina-interativa">
+  <section class="banner-pagina">
+    <div class="container">
+      <div class="banner-conteudo">
+        <div class="banner-logo">M7</div>
+        <div class="banner-textos">
+          <h2>Área Interativa</h2>
+          <p>🎮 Teste seus conhecimentos sobre a Lei nº 15.211/2025</p>
+        </div>
+      </div>
+      <a href="#" class="banner-voltar" onclick="irParaPagina('inicio')">← Voltar ao início</a>
+    </div>
+  </section>
+
+  <section class="secao" id="secao-quiz">
+    <div class="container">
+      <div class="eyebrow">Quiz oficial</div>
+      <h2 class="secao-titulo">Quiz: Estatuto Digital da Criança e do Adolescente</h2>
+      <p class="secao-sub">20 perguntas, correção automática, pontuação e certificado virtual ao final.</p>
+
+      <div class="quiz-painel" id="quiz-painel">
+        <!-- Tela inicial -->
+        <div id="quiz-tela-inicial">
+          <p style="text-align:center;color:var(--texto-secundario);margin-bottom:24px;">Pronto para testar seus conhecimentos? Você vai responder 20 perguntas sobre segurança e cidadania digital.</p>
+          <div style="text-align:center;">
+            <button class="btn btn-primario" onclick="iniciarQuiz()">🚀 Começar o Quiz</button>
+          </div>
+        </div>
+
+        <!-- Tela de perguntas -->
+        <div id="quiz-tela-pergunta" style="display:none;">
+          <div class="quiz-progresso-topo">
+            <span id="quiz-contador">Pergunta 1 de 20</span>
+            <span id="quiz-pontos-atual">0 pontos</span>
+          </div>
+          <div class="quiz-barra-fundo"><div class="quiz-barra-preenchida" id="quiz-barra"></div></div>
+          <div class="quiz-pergunta" id="quiz-texto-pergunta"></div>
+          <div class="quiz-opcoes" id="quiz-opcoes"></div>
+        </div>
+
+        <!-- Tela de resultado -->
+        <div id="quiz-tela-resultado" style="display:none;" class="quiz-resultado">
+          <div class="eyebrow" style="justify-content:center;">Resultado final</div>
+          <h3 style="margin:0;">Você concluiu o quiz!</h3>
+          <div class="pontuacao-final" id="quiz-pontuacao-final">0/20</div>
+          <div class="medalha-conquistada" id="quiz-medalha-emoji">🥉</div>
+          <p id="quiz-medalha-nome" style="font-weight:700;font-size:1.1rem;"></p>
+
+          <div class="certificado" id="bloco-certificado">
+            <h3>🏅 Certificado Virtual</h3>
+            <p style="color:#c7d1e8;">Certificamos que</p>
+            <input type="text" id="nome-aluno-input" placeholder="Digite seu nome completo">
+            <div class="nome-aluno-cert" id="nome-aluno-exibido" style="display:none;"></div>
+            <p style="color:#c7d1e8;">concluiu o quiz "Estatuto Digital da Criança e do Adolescente" com <span id="cert-pontos">0</span>/20 pontos, demonstrando conhecimento sobre a Lei nº 15.211/2025.</p>
+            <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+              <button class="btn btn-primario" onclick="gerarCertificado()">🎓 Gerar certificado</button>
+              <button class="btn btn-secundario" onclick="reiniciarQuiz()">🔄 Refazer quiz</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" style="background:var(--bg-elevado);">
+    <div class="container">
+      <div class="eyebrow">Gamificação</div>
+      <h2 class="secao-titulo">Sistema de medalhas</h2>
+      <p class="secao-sub">Quanto mais você aprende e participa, mais reconhecimento conquista.</p>
+      <div class="grade-medalhas">
+        <div class="cartao-medalha"><span class="emoji-medalha">🥉</span><h4>Explorador Digital</h4><p>Concedida a quem inicia a jornada e acerta até 10 pontos no quiz.</p></div>
+        <div class="cartao-medalha"><span class="emoji-medalha">🥈</span><h4>Guardião Digital</h4><p>Concedida a quem demonstra bom domínio do tema, com 11 a 16 pontos.</p></div>
+        <div class="cartao-medalha"><span class="emoji-medalha">🥇</span><h4>Mestre da Cidadania Digital</h4><p>A maior honra: 17 a 20 pontos, domínio completo do Estatuto Digital.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ========== PÁGINA: DESTAQUES / RANKING ========== -->
+<div class="pagina-interna" id="pagina-destaques">
+  <section class="banner-pagina">
+    <div class="container">
+      <div class="banner-conteudo">
+        <div class="banner-logo">M7</div>
+        <div class="banner-textos">
+          <h2>Destaques do projeto</h2>
+          <p>🏆 Ranking das turmas mais participativas</p>
+        </div>
+      </div>
+      <a href="#" class="banner-voltar" onclick="irParaPagina('inicio')">← Voltar ao início</a>
+    </div>
+  </section>
+  <section class="secao">
+    <div class="container">
+      <div style="overflow-x:auto;">
+      <table class="tabela-ranking" id="tabela-ranking">
+        <thead>
+          <tr><th>#</th><th>Turma</th><th>Gibis produzidos</th><th>Participação</th><th>Medalhas</th></tr>
+        </thead>
+        <tbody id="corpo-ranking"></tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+</main>
+<!-- ===================== FIM CONTEÚDO PRINCIPAL ===================== -->
+
+<!-- ===================== RODAPÉ ===================== -->
+<div class="faixa-bandeira"></div>
+<footer>
+  <div class="container">
+    <div class="rodape-grid">
+      <div class="rodape-bloco">
+        <div class="rodape-marca">
+          <div class="logo-m7">M7</div>
+          <div>
+            <strong style="display:block;color:#fff;font-size:1rem;">Cultura Digital</strong>
+            <span style="font-size:.78rem;color:#8694b8;">O Guardião da Tela</span>
+          </div>
+        </div>
+        <p>Produzido pelos alunos dos 1º e 2º anos da EREM Professor Mário Sette. Um projeto de educação para a cidadania digital, inspirado na Lei nº 15.211/2025 — Estatuto Digital da Criança e do Adolescente.</p>
+      </div>
+      <div class="rodape-bloco">
+        <h5>Navegação</h5>
+        <ul>
+          <li><a href="#" onclick="irParaPagina('biblioteca')">Biblioteca Digital</a></li>
+          <li><a href="#" onclick="irParaPagina('videos')">Vídeos Educativos</a></li>
+          <li><a href="#" onclick="irParaPagina('podcasts')">Podcasts</a></li>
+          <li><a href="#" onclick="irParaPagina('turmas')">Turmas</a></li>
+          <li><a href="#" onclick="irParaPagina('interativa')">Área Interativa</a></li>
+        </ul>
+      </div>
+      <div class="rodape-bloco">
+        <h5>Sobre a lei</h5>
+        <p>Lei nº 15.211, de 17 de setembro de 2025.<br>Estatuto Digital da Criança e do Adolescente.</p>
+        <p style="margin-top:14px;">© 2026 EREM Professor Mário Sette. Todos os direitos reservados.</p>
+      </div>
+    </div>
+    <div class="rodape-base">Projeto Cultura Digital · "O Guardião da Tela" — feito com 💙 pelos alunos do 1º e 2º ano.</div>
+  </div>
+</footer>
+
+<button id="voltar-topo" aria-label="Voltar ao topo">↑</button>
+<div class="toast" id="toast-notificacao"></div>
+
+<!-- ===================== MODAL: PLAYER DE VÍDEO ===================== -->
+<div class="player-modal" id="modal-video" role="dialog" aria-modal="true">
+  <div class="player-caixa">
+    <div class="player-cabecalho">
+      <h4 id="titulo-modal-video">Vídeo</h4>
+      <button class="player-fechar" onclick="fecharModal('modal-video')" aria-label="Fechar vídeo">×</button>
+    </div>
+    <div class="player-corpo">
+      <iframe id="iframe-video" src="" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Player de vídeo"></iframe>
+    </div>
+    <div class="player-rodape">
+      <p id="desc-modal-video" style="color:var(--texto-secundario);font-size:.9rem;flex:1;margin:0;"></p>
+      <button class="btn-mini" onclick="baixarArquivo(estado.urlAtualVideo, document.getElementById('titulo-modal-video').textContent)">⬇️ Baixar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: PDF ===================== -->
+<div class="player-modal" id="modal-pdf" role="dialog" aria-modal="true">
+  <div class="player-caixa">
+    <div class="player-cabecalho">
+      <h4 id="titulo-modal-pdf">Documento</h4>
+      <button class="player-fechar" onclick="fecharModal('modal-pdf')" aria-label="Fechar documento">×</button>
+    </div>
+    <div class="pdf-corpo">
+      <iframe id="iframe-pdf" src="" loading="lazy" title="Visualizador de PDF"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: ÁUDIO (PODCAST) ===================== -->
+<div class="player-modal" id="modal-audio" role="dialog" aria-modal="true">
+  <div class="player-caixa">
+    <div class="player-cabecalho">
+      <h4 id="titulo-modal-audio">Podcast</h4>
+      <button class="player-fechar" onclick="fecharModal('modal-audio')" aria-label="Fechar podcast">×</button>
+    </div>
+    <div class="player-corpo" style="aspect-ratio:auto;height:140px;">
+      <iframe id="iframe-audio" src="" allow="autoplay" loading="lazy" title="Player de áudio" style="height:140px;"></iframe>
+    </div>
+    <div class="player-rodape">
+      <p id="desc-modal-audio" style="color:var(--texto-secundario);font-size:.9rem;flex:1;margin:0;"></p>
+      <button class="btn-mini" onclick="baixarArquivo(estado.urlAtualAudio, document.getElementById('titulo-modal-audio').textContent)">⬇️ Baixar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script>
+/* =========================================================================
+   CULTURA DIGITAL — O GUARDIÃO DA TELA
+   Script único: dados, navegação SPA, players, quiz, gamificação, recursos premium
+   ========================================================================= */
+
+/* ---------- Helpers Google Drive ---------- */
+function driveEmbed(url){
+  const m = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  const id = m ? m[1] : '';
+  return 'https://drive.google.com/file/d/' + id + '/preview';
+}
+function driveDownload(url){
+  const m = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  const id = m ? m[1] : '';
+  return 'https://drive.google.com/uc?export=download&id=' + id;
+}
+
+/* ---------- Gerador de capas SVG temáticas (placeholder ilustrado) ---------- */
+const PALETAS_CAPA = [
+  ['#0a2351','#1d56a3'], ['#e0282e','#ff5b5f'], ['#123875','#ffce00'],
+  ['#1d56a3','#ffce00'], ['#0a2351','#e0282e'], ['#1d56a3','#0a2351']
+];
+function gerarCapaSVG(titulo, indice, icone){
+  const paleta = PALETAS_CAPA[indice % PALETAS_CAPA.length];
+  const iniciais = titulo.split(' ').filter(p=>p.length>2).slice(0,2).map(p=>p[0]).join('').toUpperCase() || 'CD';
+  return `
+  <svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="g${indice}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${paleta[0]}"/>
+        <stop offset="100%" stop-color="${paleta[1]}"/>
+      </linearGradient>
+      <radialGradient id="r${indice}" cx="50%" cy="20%" r="70%">
+        <stop offset="0%" stop-color="rgba(255,206,0,0.35)"/>
+        <stop offset="100%" stop-color="rgba(255,206,0,0)"/>
+      </radialGradient>
+    </defs>
+    <rect width="300" height="400" fill="url(#g${indice})"/>
+    <rect width="300" height="400" fill="url(#r${indice})"/>
+    <g opacity="0.18" stroke="#ffce00" stroke-width="1.5">
+      <line x1="40" y1="120" x2="100" y2="170"/>
+      <line x1="260" y1="100" x2="200" y2="160"/>
+      <line x1="60" y1="320" x2="120" y2="280"/>
+      <circle cx="40" cy="120" r="4" fill="#ffce00"/>
+      <circle cx="260" cy="100" r="4" fill="#ffce00"/>
+      <circle cx="60" cy="320" r="4" fill="#ffce00"/>
+    </g>
+    <path d="M150 60 L210 82 V150 C210 195 180 222 150 235 C120 222 90 195 90 150 V82 Z" fill="rgba(255,255,255,0.1)" stroke="#ffce00" stroke-width="3"/>
+    <text x="150" y="160" font-size="42" text-anchor="middle" fill="#ffce00" font-family="Arial,sans-serif" font-weight="900">${iniciais}</text>
+    <text x="150" y="290" font-size="22" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif">${icone || '🛡️'}</text>
+    <foreignObject x="20" y="305" width="260" height="80">
+      <div xmlns="http://www.w3.org/1999/xhtml" style="color:#fff;font-family:Arial,sans-serif;font-size:15px;font-weight:700;text-align:center;line-height:1.3;text-shadow:0 2px 6px rgba(0,0,0,0.6);">${tituloEscapado(titulo)}</div>
+    </foreignObject>
+    <rect x="0" y="0" width="300" height="400" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2"/>
+    <text x="20" y="35" font-size="14" fill="#ffce00" font-family="Arial,sans-serif" font-weight="900">M7</text>
+  </svg>`;
+}
+function tituloEscapado(t){
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+/* ---------- DADOS: LIVROS ---------- */
+const LIVROS = [
+  { titulo:"O ECA Digital", desc:"Uma introdução acessível ao Estatuto Digital, explicando os principais conceitos para quem está conhecendo a lei pela primeira vez.", url:"https://drive.google.com/file/d/1MQh0JBWz9iJqT65dbkCzsBNOpd3aS9Pl/view", icone:"📘" },
+  { titulo:"Estatuto Digital da Criança e do Adolescente — Lei nº 15.211", desc:"O texto-guia completo sobre a nova legislação, com explicações detalhadas artigo por artigo.", url:"https://drive.google.com/file/d/11W8xM6oc3e0vv99550dnoi8bT2FxVgnC/view", icone:"📕" },
+  { titulo:"Tela Segura", desc:"Boas práticas e orientações para um uso seguro e equilibrado das telas no dia a dia escolar e familiar.", url:"https://drive.google.com/file/d/1oI-7yR3nysHZBCOk1syIXDCEGO7bYP7S/view", icone:"📗" },
+];
+
+/* ---------- DADOS: VÍDEOS ---------- */
+const VIDEOS = [
+  { titulo:"O Guardião da Tela", desc:"O vídeo que dá nome ao projeto: uma jornada sobre proteção e responsabilidade no mundo digital.", url:"https://drive.google.com/file/d/1wvDt0nU-dTf2wIBqa5wpIk5wXH7CMm7N/view", icone:"🎬" },
+  { titulo:"O Escudo Digital", desc:"Como construir suas próprias defesas digitais: privacidade, senhas seguras e bom senso online.", url:"https://drive.google.com/file/d/1_Xi5-gDVNLztojJMoS2ZtFIS-M03Gdj2/view", icone:"🛡️" },
+  { titulo:"Tela Segura", desc:"Dicas práticas em vídeo sobre como equilibrar tempo de tela e vida real.", url:"https://drive.google.com/file/d/134z9dAlG9ItoLYPw9MYe3wYVNW4njm9O/view", icone:"📱" },
+];
+
+/* ---------- DADOS: PODCASTS ---------- */
+const PODCASTS = [
+  { titulo:"Novas Regras Contra o Vício Digital Infantil", desc:"Uma conversa sobre as novas regras da lei para prevenir o uso excessivo de telas por crianças.", url:"https://drive.google.com/file/d/17pZgQcXzAhneje10TTFnwaMm23OGNWZm/view", icone:"🎙️" },
+  { titulo:"Tela Segura", desc:"Episódio dedicado a explicar, em linguagem acessível, como navegar com segurança na internet.", url:"https://drive.google.com/file/d/1J6m6AMwo6G5U-WcwLLGqlyoIvMZL6Vna/view", icone:"🎧" },
+];
+
+/* ---------- DADOS: TURMAS E GIBIS ---------- */
+const TURMAS = [
+  { id:"1A", nome:"1º Ano A", ano:1, gibis:[
+      "https://drive.google.com/file/d/1-3FVywDe5PRd7zo-0a5eZkK0RYQ7SUjc/view?usp=sharing",
+      "https://drive.google.com/file/d/1ZnsuwCmVdA97vvlmu-pcdaR1z6DzLIuY/view?usp=sharing",
+      "https://drive.google.com/file/d/1THF_WiuOKQeHrukZDv_t6g2p45YKs8r8/view?usp=sharing",
+      "https://drive.google.com/file/d/1rJUmX8mw1eRansEYvyU3zVarPXioBplR/view?usp=sharing"
+  ]},
+  { id:"1B", nome:"1º Ano B", ano:1, gibis:[
+      "https://drive.google.com/file/d/1hQgE4K_yARWs6RfQv2XVRhmJfqbRUR-d/view?usp=sharing",
+      "https://drive.google.com/file/d/1rZOnJeeRXJRvHyQGS1zWIFPg3dJzRoI_/view?usp=sharing"
+  ]},
+  { id:"1C", nome:"1º Ano C", ano:1, gibis:[
+      "https://drive.google.com/file/d/1wIWCs-k79OG9bbZMhp4mDoTCvG-K45wx/view?usp=sharing",
+      "https://drive.google.com/file/d/1J-SnbYxkMn4BZa6uxyUePgmuM69OR_9T/view?usp=sharing",
+      "https://drive.google.com/file/d/1hVhUsMKtHWOB0PorD69I19Andmmq1IZc/view?usp=sharing",
+      "https://drive.google.com/file/d/1ruGUXD_e8Wu3GykEVHlGxfsvxGzuvS9i/view?usp=sharing"
+  ]},
+  { id:"1D", nome:"1º Ano D", ano:1, gibis:[
+      "https://drive.google.com/file/d/1aDI9Q_QsKNxA1Vmh35cSe_VsFL4rWAAe/view?usp=sharing",
+      "https://drive.google.com/file/d/1XuhOcz1v1-gESlqW36cuRphcnSf5uQBf/view?usp=sharing"
+  ]},
+  { id:"1E", nome:"1º Ano E", ano:1, gibis:[
+      "https://drive.google.com/file/d/1iBe-EWIvywCHEY_UsgYOCfv52FpdBW_B/view?usp=sharing",
+      "https://drive.google.com/file/d/1N000ty9GTep4PlWE-PNlhq0qxWK_5nOI/view?usp=sharing",
+      "https://drive.google.com/file/d/1E0uLxFJ3G2qD860LNmjgC-_3S2JuDD5M/view?usp=drive_link"
+  ]},
+  { id:"1F", nome:"1º Ano F", ano:1, gibis:[
+      "https://drive.google.com/file/d/1iBe-EWIvywCHEY_UsgYOCfv52FpdBW_B/view?usp=sharing",
+      "https://drive.google.com/file/d/1hXVuFbBs-wmsGshGFoP8t0zlmo7Pk4qr/view?usp=sharing",
+      "https://drive.google.com/file/d/1Dvf3uxe6TM3IX_j0hbdOpm6UuLPQXwcC/view?usp=sharing"
+  ]},
+  { id:"1G", nome:"1º Ano G", ano:1, gibis:[
+      "https://drive.google.com/file/d/1UioqvzKJkmMfqSH-hO6-6zm9fpOQAyZK/view?usp=sharing",
+      "https://drive.google.com/file/d/1y24vOfETkmkC1t2QMKj3laVfnhXpx_Os/view?usp=sharing",
+      "https://drive.google.com/file/d/1Z0xxgMFZ-CpVzQh2xi2Rxu7GCPlH_rur/view?usp=sharing"
+  ]},
+  { id:"2A", nome:"2º Ano A", ano:2, gibis:[
+      "https://drive.google.com/file/d/1JdaRNtJPdBeYOaKhaDrqh_GyEPzInr1h/view?usp=sharing",
+      "https://drive.google.com/file/d/15rewF5SyZlYd9OO1UIoVwiq6WDqJtaxk/view?usp=drive_link"
+  ]},
+  { id:"2B", nome:"2º Ano B", ano:2, gibis:[
+      "https://drive.google.com/file/d/1w0Ly3BGF8DTO2Lc3RDSXsh68yNOTz0_A/view?usp=sharing",
+      "https://drive.google.com/file/d/1EYcgxX-5pyFu8id_S6WwTbA7i8qxgu2T/view?usp=sharing",
+      "https://drive.google.com/file/d/1hCopjey-O60E_zkh15YgBOxxqyGBiLJv/view?usp=drive_link"
+  ]},
+  { id:"2C", nome:"2º Ano C", ano:2, gibis:[
+      "https://drive.google.com/file/d/1RkBAY7PpUlfgj1veFlyhItY1sKFFIfSQ/view?usp=sharing",
+      "https://drive.google.com/file/d/15hJXK0l9fV9u7NZ-ONxrfZDXSyDJuX3-/view?usp=drive_link",
+      "https://drive.google.com/file/d/1T-G8gYlgwsyA_1x8_4fmsfhPQj23htc_/view?usp=drive_link"
+  ]},
+  { id:"2D", nome:"2º Ano D", ano:2, gibis:[
+      "https://drive.google.com/file/d/1PDqKJefAjCBcFtC1OtMh9Fy1PL6jisq4/view?usp=sharing",
+      "https://drive.google.com/file/d/1baG9zXvC3LWr80MN1kKu4GsqsNMq0kgb/view?usp=sharing"
+  ]},
+  { id:"2E", nome:"2º Ano E", ano:2, gibis:[
+      "https://drive.google.com/file/d/14-99_BlyzdZIDk21ndtibHSyeHY4-SpW/view?usp=sharing",
+      "https://drive.google.com/file/d/1ycQiM3JJbRC8NCJLXOY77rOs7l3fUmEP/view?usp=sharing",
+      "https://drive.google.com/file/d/12gqFOoUC-gOAFu3AVnHcIj5gFkvn1xJ6/view?usp=sharing"
+  ]},
+];
+
+/* ---------- DADOS: QUIZ (20 perguntas) ---------- */
+const QUIZ_PERGUNTAS = [
+  { p:"Qual o número da lei conhecida como Estatuto Digital da Criança e do Adolescente?", o:["Lei nº 8.069","Lei nº 15.211","Lei nº 13.709","Lei nº 12.965"], r:1 },
+  { p:"Em que ano a Lei nº 15.211 foi sancionada?", o:["2023","2024","2025","2026"], r:2 },
+  { p:"Qual é o principal objetivo do Estatuto Digital?", o:["Proibir o uso de internet por menores","Proteger crianças e adolescentes no ambiente digital","Vender dados de usuários","Aumentar a publicidade infantil"], r:1 },
+  { p:"O que a lei exige das plataformas digitais quanto a perfis de menores?", o:["Nenhuma exigência especial","Configurações de segurança e privacidade por padrão","Cobrança de mensalidade","Acesso livre sem restrições"], r:1 },
+  { p:"Qual destes é um pilar do Estatuto Digital citado neste portal?", o:["Privacidade","Velocidade da internet","Preço dos planos de dados","Marca dos dispositivos"], r:0 },
+  { p:"Quem tem papel reforçado na educação para o uso consciente da tecnologia, segundo a lei?", o:["Somente o governo","Somente as empresas de tecnologia","Famílias e escolas","Somente os próprios adolescentes"], r:2 },
+  { p:"O que é 'cidadania digital'?", o:["Ter muitos seguidores nas redes","Exercer direitos e deveres de forma ética e segura na internet","Comprar produtos online","Jogar videogame todos os dias"], r:1 },
+  { p:"Por que o controle do tempo de tela é importante para crianças e adolescentes?", o:["Não é importante","Ajuda a equilibrar saúde, sono e convívio social","Serve apenas para economizar internet","É uma exigência só das escolas particulares"], r:1 },
+  { p:"O que a lei busca reforçar em relação à publicidade voltada a crianças?", o:["Aumentar os anúncios direcionados a menores","Restringir a publicidade direcionada a menores","Eliminar todo tipo de anúncio na internet","Não trata desse assunto"], r:1 },
+  { p:"Qual atitude representa um uso consciente da tecnologia?", o:["Compartilhar senhas com desconhecidos","Verificar a fonte de uma notícia antes de compartilhar","Aceitar qualquer pedido de amizade online","Ignorar mensagens suspeitas sem denunciar"], r:1 },
+  { p:"O que caracteriza o 'vício digital', tema de um dos podcasts do projeto?", o:["Uso saudável e equilibrado das telas","Uso excessivo e compulsivo de dispositivos digitais","Apenas usar redes sociais uma vez por semana","Estudar usando o computador"], r:1 },
+  { p:"Qual é uma forma correta de proteger a privacidade online?", o:["Compartilhar localização em tempo real com todos","Usar senhas fortes e configurações de privacidade","Aceitar todos os cookies sem verificar","Postar documentos pessoais publicamente"], r:1 },
+  { p:"O que o Estatuto Digital prevê para conteúdos prejudiciais a menores?", o:["Nenhuma medida","Mecanismos de denúncia e remoção rápida", "Apenas um aviso visual","Cobrança de multa ao usuário"], r:1 },
+  { p:"Qual destes é um exemplo de 'tela segura'?", o:["Acessar sites desconhecidos sem verificar","Conversar com estranhos sem supervisão","Usar aplicativos com configurações de segurança ativadas","Compartilhar fotos íntimas online"], r:2 },
+  { p:"Quem pode ajudar um estudante que sofreu algum tipo de exposição a conteúdo nocivo online?", o:["Ninguém pode ajudar","Família, escola e canais de denúncia","Apenas a polícia","Só é possível resolver sozinho"], r:1 },
+  { p:"O nome do projeto desenvolvido pela EREM Professor Mário Sette é:", o:["Tela Livre","O Guardião da Tela","Internet sem Limites","Mundo Virtual"], r:1 },
+  { p:"Qual destas é uma boa prática para identificar golpes digitais?", o:["Clicar em qualquer link recebido","Desconfiar de promessas exageradas e verificar a fonte","Fornecer dados bancários por mensagem","Compartilhar o link com todos os contatos"], r:1 },
+  { p:"De que forma os gibis produzidos pelas turmas contribuem para o projeto?", o:["Não têm relação com o tema","Ensinam, de forma criativa, sobre segurança e cidadania digital","Servem apenas como entretenimento sem propósito educativo","Substituem a lei oficial"], r:1 },
+  { p:"Qual destas atitudes ajuda a equilibrar tempo de tela e vida real?", o:["Usar o celular o tempo todo, mesmo durante refeições","Definir horários para uso de telas e praticar outras atividades","Dormir tarde usando redes sociais","Evitar qualquer contato com a família"], r:1 },
+  { p:"Qual é a mensagem central do Estatuto Digital da Criança e do Adolescente?", o:["Afastar jovens da tecnologia","Proteger sem excluir: ensinar o uso seguro e consciente da internet","Permitir todo tipo de conteúdo sem restrição","Tornar a internet exclusiva para adultos"], r:1 },
+];
+
+/* ---------- ESTADO GLOBAL ---------- */
+let estado = {
+  favoritos: JSON.parse(localStorageSafe('favoritos') || '[]'),
+  quizIndex: 0,
+  quizPontos: 0,
+  quizRespostas: [],
+  turmaAtual: null
+};
+// localStorage pode não estar disponível em alguns contextos de artifact; fallback em memória
+let memoriaFallback = {};
+function localStorageSafe(key){
+  try{ return localStorage.getItem(key); }catch(e){ return memoriaFallback[key] || null; }
+}
+function localStorageSetSafe(key, value){
+  try{ localStorage.setItem(key, value); }catch(e){ memoriaFallback[key] = value; }
+}
+
+/* ---------- NAVEGAÇÃO SPA ---------- */
+function irParaPagina(nome, scrollTopo){
+  document.querySelectorAll('.pagina-interna').forEach(p => p.classList.remove('ativa'));
+  const pagina = document.getElementById('pagina-' + nome);
+  if(pagina) pagina.classList.add('ativa');
+
+  document.querySelectorAll('nav.menu-principal a').forEach(a => {
+    a.classList.toggle('ativo', a.dataset.pagina === nome);
+  });
+
+  document.getElementById('menu-principal').classList.remove('aberto');
+  document.getElementById('botao-hamb').setAttribute('aria-expanded','false');
+
+  window.scrollTo({top:0, behavior:'smooth'});
+  history.replaceState(null,'','#'+nome);
+  setTimeout(observarRevelacoes, 80);
+}
+
+function abrirTurma(id){
+  const turma = TURMAS.find(t => t.id === id);
+  if(!turma) return;
+  estado.turmaAtual = id;
+  document.getElementById('titulo-turma-detalhe').textContent = turma.nome;
+  const grade = document.getElementById('grade-turma-detalhe');
+  grade.innerHTML = turma.gibis.map((url, i) => cardGibi(url, i, turma.nome)).join('');
+  irParaPagina('turma-detalhe');
+}
+
+/* ---------- RENDERIZAÇÃO DE CARDS ---------- */
+function cardLivro(item, i){
+  return `
+  <div class="cartao" data-titulo="${tituloEscapado(item.titulo).toLowerCase()}">
+    <div class="cartao-capa">
+      <span class="selo-tipo">📚 Livro</span>
+      <button class="fav-btn ${favoritoAtivo('livro-'+i)?'favoritado':''}" onclick="alternarFavorito('livro-${i}', this)" aria-label="Favoritar">${favoritoAtivo('livro-'+i)?'❤️':'🤍'}</button>
+      ${gerarCapaSVG(item.titulo, i, item.icone)}
+    </div>
+    <div class="cartao-corpo">
+      <h3 class="cartao-titulo">${item.titulo}</h3>
+      <p class="cartao-desc">${item.desc}</p>
+      <div class="cartao-acoes">
+        <button class="btn-mini principal" onclick="abrirPDF('${item.url}','${tituloEscapado(item.titulo)}')">📖 Ler Online</button>
+        <button class="btn-mini" onclick="baixarArquivo('${item.url}','${tituloEscapado(item.titulo)}')">⬇️ Baixar PDF</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function cardVideo(item, i){
+  return `
+  <div class="cartao" data-titulo="${tituloEscapado(item.titulo).toLowerCase()}">
+    <div class="cartao-capa">
+      <span class="selo-tipo">🎥 Vídeo</span>
+      <button class="fav-btn ${favoritoAtivo('video-'+i)?'favoritado':''}" onclick="alternarFavorito('video-${i}', this)" aria-label="Favoritar">${favoritoAtivo('video-'+i)?'❤️':'🤍'}</button>
+      ${gerarCapaSVG(item.titulo, i, item.icone)}
+    </div>
+    <div class="cartao-corpo">
+      <h3 class="cartao-titulo">${item.titulo}</h3>
+      <p class="cartao-desc">${item.desc}</p>
+      <div class="cartao-acoes">
+        <button class="btn-mini principal" onclick="abrirVideo('${item.url}','${tituloEscapado(item.titulo)}','${tituloEscapado(item.desc)}')">▶️ Assistir</button>
+        <button class="btn-mini" onclick="baixarArquivo('${item.url}','${tituloEscapado(item.titulo)}')">⬇️ Baixar</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function cardPodcast(item, i){
+  return `
+  <div class="cartao" data-titulo="${tituloEscapado(item.titulo).toLowerCase()}">
+    <div class="cartao-capa">
+      <span class="selo-tipo">🎙 Podcast</span>
+      <button class="fav-btn ${favoritoAtivo('podcast-'+i)?'favoritado':''}" onclick="alternarFavorito('podcast-${i}', this)" aria-label="Favoritar">${favoritoAtivo('podcast-'+i)?'❤️':'🤍'}</button>
+      ${gerarCapaSVG(item.titulo, i, item.icone)}
+    </div>
+    <div class="cartao-corpo">
+      <h3 class="cartao-titulo">${item.titulo}</h3>
+      <p class="cartao-desc">${item.desc}</p>
+      <div class="cartao-acoes">
+        <button class="btn-mini principal" onclick="abrirAudio('${item.url}','${tituloEscapado(item.titulo)}','${tituloEscapado(item.desc)}')">🎧 Ouvir</button>
+        <button class="btn-mini" onclick="baixarArquivo('${item.url}','${tituloEscapado(item.titulo)}')">⬇️ Baixar</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function cardGibi(url, i, nomeTurma){
+  const titulo = 'Gibi ' + (i+1) + ' — ' + nomeTurma;
+  return `
+  <div class="cartao" data-titulo="${titulo.toLowerCase()}">
+    <div class="cartao-capa">
+      <span class="selo-tipo">📖 Gibi HQ</span>
+      <button class="fav-btn ${favoritoAtivo('gibi-'+nomeTurma+'-'+i)?'favoritado':''}" onclick="alternarFavorito('gibi-${nomeTurma}-${i}', this)" aria-label="Favoritar">${favoritoAtivo('gibi-'+nomeTurma+'-'+i)?'❤️':'🤍'}</button>
+      ${gerarCapaSVG(titulo, i+10, '🦸')}
+    </div>
+    <div class="cartao-corpo">
+      <h3 class="cartao-titulo">${titulo}</h3>
+      <p class="cartao-desc">Produção autoral da turma ${nomeTurma} sobre segurança, proteção e cidadania no mundo digital.</p>
+      <div class="cartao-acoes">
+        <button class="btn-mini principal" onclick="abrirPDF('${url}','${titulo}')">📖 Ler Online</button>
+        <button class="btn-mini" onclick="baixarArquivo('${url}','${titulo}')">⬇️ Baixar</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---------- FAVORITOS ---------- */
+function favoritoAtivo(chave){
+  return estado.favoritos.includes(chave);
+}
+function alternarFavorito(chave, botao){
+  const idx = estado.favoritos.indexOf(chave);
+  if(idx >= 0){
+    estado.favoritos.splice(idx,1);
+    botao.classList.remove('favoritado');
+    botao.textContent = '🤍';
+    mostrarToast('Removido dos favoritos');
+  } else {
+    estado.favoritos.push(chave);
+    botao.classList.add('favoritado');
+    botao.textContent = '❤️';
+    mostrarToast('Adicionado aos favoritos ⭐');
+  }
+  localStorageSetSafe('favoritos', JSON.stringify(estado.favoritos));
+}
+
+/* ---------- MODAIS: VÍDEO / PDF / ÁUDIO ---------- */
+function abrirVideo(url, titulo, desc){
+  document.getElementById('titulo-modal-video').textContent = titulo;
+  document.getElementById('desc-modal-video').textContent = desc;
+  document.getElementById('iframe-video').src = driveEmbed(url);
+  estado.urlAtualVideo = url;
+  abrirModal('modal-video');
+}
+function abrirAudio(url, titulo, desc){
+  document.getElementById('titulo-modal-audio').textContent = titulo;
+  document.getElementById('desc-modal-audio').textContent = desc;
+  document.getElementById('iframe-audio').src = driveEmbed(url);
+  estado.urlAtualAudio = url;
+  abrirModal('modal-audio');
+}
+function abrirPDF(url, titulo){
+  document.getElementById('titulo-modal-pdf').textContent = titulo;
+  document.getElementById('iframe-pdf').src = driveEmbed(url);
+  abrirModal('modal-pdf');
+}
+function baixarArquivo(url, titulo){
+  window.open(driveDownload(url), '_blank');
+  mostrarToast('Iniciando download de "' + titulo + '"');
+}
+function abrirModal(id){
+  document.getElementById(id).classList.add('aberto');
+  document.body.style.overflow = 'hidden';
+}
+function fecharModal(id){
+  document.getElementById(id).classList.remove('aberto');
+  document.body.style.overflow = '';
+  if(id === 'modal-video') document.getElementById('iframe-video').src = '';
+  if(id === 'modal-audio') document.getElementById('iframe-audio').src = '';
+  if(id === 'modal-pdf') document.getElementById('iframe-pdf').src = '';
+}
+document.querySelectorAll('.player-modal').forEach(modal => {
+  modal.addEventListener('click', e => { if(e.target === modal) fecharModal(modal.id); });
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape'){
+    document.querySelectorAll('.player-modal.aberto').forEach(m => fecharModal(m.id));
+    fecharBusca();
+  }
+});
+
+/* ---------- TOAST ---------- */
+let toastTimeout;
+function mostrarToast(msg){
+  const toast = document.getElementById('toast-notificacao');
+  toast.textContent = msg;
+  toast.classList.add('mostrar');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(()=> toast.classList.remove('mostrar'), 3000);
+}
+
+/* ---------- BUSCA INTELIGENTE ---------- */
+function abrirBusca(){
+  document.getElementById('caixa-busca').classList.add('aberta');
+  setTimeout(()=> document.getElementById('campo-busca').focus(), 100);
+}
+function fecharBusca(){
+  document.getElementById('caixa-busca').classList.remove('aberta');
+}
+function executarBusca(termo){
+  const resultados = document.getElementById('resultados-busca');
+  termo = termo.trim().toLowerCase();
+  if(!termo){ resultados.innerHTML = ''; return; }
+
+  let achados = [];
+  LIVROS.forEach((l,i)=>{ if(l.titulo.toLowerCase().includes(termo)) achados.push({tipo:'📚 Livro', titulo:l.titulo, acao:`irParaPagina('biblioteca')`}); });
+  VIDEOS.forEach((v,i)=>{ if(v.titulo.toLowerCase().includes(termo)) achados.push({tipo:'🎥 Vídeo', titulo:v.titulo, acao:`irParaPagina('videos')`}); });
+  PODCASTS.forEach((p,i)=>{ if(p.titulo.toLowerCase().includes(termo)) achados.push({tipo:'🎙 Podcast', titulo:p.titulo, acao:`irParaPagina('podcasts')`}); });
+  TURMAS.forEach(t=>{ if(t.nome.toLowerCase().includes(termo)) achados.push({tipo:'🏫 Turma', titulo:t.nome, acao:`abrirTurma('${t.id}')`}); });
+
+  if(achados.length === 0){
+    resultados.innerHTML = '<div class="resultado-busca-item">Nenhum resultado encontrado para "'+termo+'".</div>';
+    return;
+  }
+  resultados.innerHTML = achados.map(a => `
+    <div class="resultado-busca-item" onclick="${a.acao}; fecharBusca();">
+      <span>${a.titulo}</span><span style="color:var(--amarelo);font-size:.78rem;">${a.tipo}</span>
+    </div>`).join('');
+}
+
+/* ---------- FILTRO DE CARDS (campo de texto) ---------- */
+function filtrarCards(input, gradeId){
+  const termo = input.value.trim().toLowerCase();
+  const grade = document.getElementById(gradeId);
+  grade.querySelectorAll('.cartao').forEach(card => {
+    const titulo = card.dataset.titulo || '';
+    card.style.display = titulo.includes(termo) ? '' : 'none';
+  });
+}
+
+/* ---------- QUIZ ---------- */
+function iniciarQuiz(){
+  estado.quizIndex = 0;
+  estado.quizPontos = 0;
+  estado.quizRespostas = [];
+  document.getElementById('quiz-tela-inicial').style.display = 'none';
+  document.getElementById('quiz-tela-resultado').style.display = 'none';
+  document.getElementById('quiz-tela-pergunta').style.display = 'block';
+  renderizarPergunta();
+}
+function renderizarPergunta(){
+  const total = QUIZ_PERGUNTAS.length;
+  const atual = QUIZ_PERGUNTAS[estado.quizIndex];
+  document.getElementById('quiz-contador').textContent = `Pergunta ${estado.quizIndex+1} de ${total}`;
+  document.getElementById('quiz-pontos-atual').textContent = `${estado.quizPontos} pontos`;
+  document.getElementById('quiz-barra').style.width = ((estado.quizIndex)/total*100) + '%';
+  document.getElementById('quiz-texto-pergunta').textContent = atual.p;
+
+  const letras = ['A','B','C','D'];
+  const opcoesHTML = atual.o.map((opt, i) => `
+    <button class="quiz-opcao" data-i="${i}" onclick="responderQuiz(${i})">
+      <span class="letra">${letras[i]}</span> <span>${opt}</span>
+    </button>`).join('');
+  document.getElementById('quiz-opcoes').innerHTML = opcoesHTML;
+}
+function responderQuiz(escolha){
+  const atual = QUIZ_PERGUNTAS[estado.quizIndex];
+  const botoes = document.querySelectorAll('#quiz-opcoes .quiz-opcao');
+  botoes.forEach(b => b.onclick = null);
+
+  if(escolha === atual.r){
+    botoes[escolha].classList.add('correta');
+    estado.quizPontos++;
+  } else {
+    botoes[escolha].classList.add('incorreta');
+    botoes[atual.r].classList.add('correta');
+  }
+  estado.quizRespostas.push(escolha === atual.r);
+
+  setTimeout(()=>{
+    estado.quizIndex++;
+    if(estado.quizIndex < QUIZ_PERGUNTAS.length){
+      renderizarPergunta();
+    } else {
+      finalizarQuiz();
+    }
+  }, 1100);
+}
+function finalizarQuiz(){
+  document.getElementById('quiz-tela-pergunta').style.display = 'none';
+  document.getElementById('quiz-tela-resultado').style.display = 'block';
+  const pontos = estado.quizPontos;
+  document.getElementById('quiz-pontuacao-final').textContent = pontos + '/20';
+  document.getElementById('cert-pontos').textContent = pontos;
+
+  let emoji = '🥉', nome = 'Explorador Digital';
+  if(pontos >= 17){ emoji='🥇'; nome='Mestre da Cidadania Digital'; }
+  else if(pontos >= 11){ emoji='🥈'; nome='Guardião Digital'; }
+
+  document.getElementById('quiz-medalha-emoji').textContent = emoji;
+  document.getElementById('quiz-medalha-nome').textContent = nome;
+  mostrarToast('Quiz concluído! Você conquistou: ' + nome + ' ' + emoji);
+}
+function gerarCertificado(){
+  const nome = document.getElementById('nome-aluno-input').value.trim();
+  if(!nome){ mostrarToast('Digite seu nome para gerar o certificado'); return; }
+  document.getElementById('nome-aluno-input').style.display = 'none';
+  const exibido = document.getElementById('nome-aluno-exibido');
+  exibido.textContent = nome;
+  exibido.style.display = 'inline-block';
+  mostrarToast('🎓 Certificado gerado com sucesso!');
+}
+function reiniciarQuiz(){
+  document.getElementById('quiz-tela-resultado').style.display = 'none';
+  document.getElementById('quiz-tela-inicial').style.display = 'block';
+  document.getElementById('nome-aluno-input').style.display = 'block';
+  document.getElementById('nome-aluno-input').value = '';
+  document.getElementById('nome-aluno-exibido').style.display = 'none';
+}
+
+/* ---------- RANKING (Destaques) ---------- */
+function gerarRanking(){
+  const dadosRanking = TURMAS.map(t => {
+    const qtdGibis = t.gibis.length;
+    const participacao = Math.min(100, 60 + qtdGibis * 8);
+    let medalhas = '🥉';
+    if(qtdGibis >= 4) medalhas = '🥇';
+    else if(qtdGibis >= 3) medalhas = '🥈';
+    return { nome:t.nome, qtdGibis, participacao, medalhas };
+  }).sort((a,b)=> b.qtdGibis - a.qtdGibis || b.participacao - a.participacao);
+
+  const corpo = document.getElementById('corpo-ranking');
+  corpo.innerHTML = dadosRanking.map((t, i) => {
+    const posClasse = i===0?'top1':i===1?'top2':i===2?'top3':'';
+    return `<tr>
+      <td><span class="posicao-rank ${posClasse}">${i+1}º</span></td>
+      <td>${t.nome}</td>
+      <td>${t.qtdGibis}</td>
+      <td>${t.participacao}%</td>
+      <td>${t.medalhas}</td>
+    </tr>`;
+  }).join('');
+}
+
+/* ---------- RENDERIZAÇÃO INICIAL DE TODAS AS GRADES ---------- */
+function renderizarTudo(){
+  document.getElementById('grade-biblioteca').innerHTML = LIVROS.map(cardLivro).join('');
+  document.getElementById('grade-videos').innerHTML = VIDEOS.map(cardVideo).join('');
+  document.getElementById('grade-podcasts').innerHTML = PODCASTS.map(cardPodcast).join('');
+
+  // Turmas
+  document.getElementById('grade-turmas').innerHTML = TURMAS.map(t => `
+    <div class="cartao-turma" onclick="abrirTurma('${t.id}')" tabindex="0" role="button"
+         onkeydown="if(event.key==='Enter')abrirTurma('${t.id}')">
+      <div class="ano-badge">${t.ano}º</div>
+      <h4>${t.nome}</h4>
+      <div class="turma-meta">${t.gibis.length} gibis produzidos</div>
+      <div class="turma-medalhas">${t.gibis.length >= 4 ? '🥇' : t.gibis.length >= 3 ? '🥈' : '🥉'}</div>
+    </div>`).join('');
+
+  gerarRanking();
+}
+
+/* ---------- SCROLL REVEAL (estilo AOS, sem dependências) ---------- */
+let observadorRevelacao;
+function observarRevelacoes(){
+  document.querySelectorAll('.revelar').forEach(el => observadorRevelacao.observe(el));
+}
+function inicializarObservador(){
+  observadorRevelacao = new IntersectionObserver((entradas) => {
+    entradas.forEach(entrada => {
+      if(entrada.isIntersecting){
+        entrada.target.classList.add('visivel');
+        observadorRevelacao.unobserve(entrada.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  observarRevelacoes();
+}
+
+/* ---------- HEADER: scroll, hambúrguer, tema, busca, voltar ao topo ---------- */
+function inicializarUI(){
+  const header = document.getElementById('header-topo');
+  const voltarTopo = document.getElementById('voltar-topo');
+  const barraProgresso = document.getElementById('barra-progresso');
+
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    header.classList.toggle('scrolled', y > 30);
+    voltarTopo.classList.toggle('visivel', y > 500);
+
+    const alturaTotal = document.documentElement.scrollHeight - window.innerHeight;
+    const progresso = alturaTotal > 0 ? (y / alturaTotal) * 100 : 0;
+    barraProgresso.style.width = progresso + '%';
+  });
+
+  voltarTopo.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+  // Hambúrguer
+  const hamb = document.getElementById('botao-hamb');
+  const menu = document.getElementById('menu-principal');
+  hamb.addEventListener('click', () => {
+    const aberto = menu.classList.toggle('aberto');
+    hamb.setAttribute('aria-expanded', aberto);
+  });
+
+  // Tema claro/escuro
+  const botaoTema = document.getElementById('botao-tema');
+  const temaSalvo = localStorageSafe('tema');
+  if(temaSalvo === 'light'){
+    document.documentElement.setAttribute('data-theme','light');
+    botaoTema.textContent = '☀️';
+  }
+  botaoTema.addEventListener('click', () => {
+    const atual = document.documentElement.getAttribute('data-theme');
+    if(atual === 'light'){
+      document.documentElement.removeAttribute('data-theme');
+      botaoTema.textContent = '🌙';
+      localStorageSetSafe('tema','dark');
+    } else {
+      document.documentElement.setAttribute('data-theme','light');
+      botaoTema.textContent = '☀️';
+      localStorageSetSafe('tema','light');
+    }
+  });
+
+  // Busca
+  document.getElementById('botao-busca').addEventListener('click', abrirBusca);
+  document.getElementById('fechar-busca').addEventListener('click', fecharBusca);
+  document.getElementById('campo-busca').addEventListener('input', (e) => executarBusca(e.target.value));
+  document.getElementById('caixa-busca').addEventListener('click', (e) => {
+    if(e.target.id === 'caixa-busca') fecharBusca();
+  });
+}
+
+/* ---------- INICIALIZAÇÃO GERAL ---------- */
+window.addEventListener('DOMContentLoaded', () => {
+  renderizarTudo();
+  inicializarUI();
+  inicializarObservador();
+
+  // Adiciona a página "turma-detalhe" ao conjunto de páginas reconhecidas
+  // (ela já existe no HTML como pagina-interna, só garante navegação por hash)
+  const hash = window.location.hash.replace('#','');
+  const paginasValidas = ['inicio','biblioteca','videos','podcasts','turmas','interativa','destaques'];
+  if(hash && paginasValidas.includes(hash)){
+    irParaPagina(hash);
+  }
+});
+
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('escondido');
+  }, 400);
+});
+</script>
+
+</body>
+</html>
